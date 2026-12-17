@@ -1,4 +1,3 @@
-import type { AxiosError } from "axios";
 import { CheckCircle2, Loader2, Rocket } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -11,6 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { SetupShell } from "@/components/setup/SetupWizard";
+import { extractApiError } from "@/lib/api-error";
 import { useDemoContentStatus, useDeployDemoContent } from "@/lib/api";
 
 /** What the demo step shows, from the seed's status and this screen's deploy request. */
@@ -133,8 +133,6 @@ export function SetupComplete({ onContinue }: { onContinue: () => void }) {
   // Admin-only; a caller without the Studio admin role never sees Deploy.
   const status = useDemoContentStatus({ query: { retry: false } });
   const deploy = useDeployDemoContent();
-  const detail = (deploy.error as AxiosError<{ detail?: string }> | null)
-    ?.response?.data?.detail;
 
   return (
     <SetupCompleteView
@@ -144,7 +142,9 @@ export function SetupComplete({ onContinue }: { onContinue: () => void }) {
         deploy.isSuccess,
       )}
       errorMessage={
-        deploy.isError ? (detail ?? t("setup.complete.demo.failed")) : undefined
+        deploy.isError
+          ? extractApiError(deploy.error, t("setup.complete.demo.failed"))
+          : undefined
       }
       // Wipe is never offered here: setup has only just created Studio's storage.
       onDeploy={() => deploy.mutate({ data: { wipe_first: false } })}

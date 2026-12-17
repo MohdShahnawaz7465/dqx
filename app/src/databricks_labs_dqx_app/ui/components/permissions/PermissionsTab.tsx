@@ -97,11 +97,7 @@ import {
   ownerPreviewPrivileges,
   overlayOwnerPreview,
 } from "@/components/permissions/permissions-utils";
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
-}
+import { extractApiError } from "@/lib/api-error";
 
 /**
  * The pending grant intent produced when a new owner is picked and

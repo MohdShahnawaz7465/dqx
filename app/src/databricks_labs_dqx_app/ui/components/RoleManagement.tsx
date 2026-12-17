@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { extractApiError } from "@/lib/api-error";
 import {
   Card,
   CardContent,
@@ -75,8 +76,8 @@ import {
  */
 function extractRoleMappingError(err: unknown, fallback: string): string {
   if (isAxiosError(err)) {
-    const detail = (err.response?.data as { detail?: unknown } | undefined)?.detail;
-    if (typeof detail === "string" && detail.trim()) return detail;
+    const detail = extractApiError(err, "");
+    if (detail) return detail;
     if (err.message) return err.message;
   }
   if (err instanceof Error && err.message) return err.message;

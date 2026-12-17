@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { QueryErrorResetBoundary, useQueryClient } from "@tanstack/react-query";
 import { ErrorBoundary } from "react-error-boundary";
 import { toast } from "sonner";
+import { extractApiError } from "@/lib/api-error";
 import { PageBreadcrumb } from "@/components/layout/PageBreadcrumb";
 import { FadeIn } from "@/components/anim/FadeIn";
 import { Pagination } from "@/components/Pagination";
@@ -135,11 +136,6 @@ function MonitoredTablesSkeleton() {
       <Skeleton className="h-64 w-full" />
     </div>
   );
-}
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
 }
 
 /** Splits a `catalog.schema.table` FQN into its parts for the cascading
@@ -410,7 +406,7 @@ function MonitoredTablesPage() {
           invalidateAfterMonitoredTableChange(queryClient, r.table.binding_id);
         } catch (err: unknown) {
           fail++;
-          const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
+          const detail = extractApiError(err, "");
           if (detail) lastDetail = detail;
         }
       }

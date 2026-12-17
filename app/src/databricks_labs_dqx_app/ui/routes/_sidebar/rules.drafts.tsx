@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { FadeIn } from "@/components/anim/FadeIn";
 import { toast } from "sonner";
+import { extractApiError } from "@/lib/api-error";
 import {
   useListRegistryRules,
   useRevokeRegistryRule,
@@ -197,8 +198,7 @@ function RegistryApprovalsSection({
           invalidate();
         })
         .catch((err: unknown) => {
-          const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
-          toast.error(detail || errorMsg, { duration: 6000 });
+          toast.error(extractApiError(err, errorMsg), { duration: 6000 });
         })
         .finally(() => setPendingRuleId(null));
     },
@@ -424,8 +424,7 @@ function MonitoredTablesApprovalsSection({
           invalidateAfterMonitoredTableChange(queryClient, bindingId);
         })
         .catch((err: unknown) => {
-          const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
-          toast.error(detail || errorMsg, { duration: 6000 });
+          toast.error(extractApiError(err, errorMsg), { duration: 6000 });
         })
         .finally(() => setPendingId(null));
     },
@@ -610,8 +609,7 @@ function TableSpacesApprovalsSection({ canApproveRules }: { canApproveRules: boo
           invalidate();
         })
         .catch((err: unknown) => {
-          const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
-          toast.error(detail || errorMsg, { duration: 6000 });
+          toast.error(extractApiError(err, errorMsg), { duration: 6000 });
         })
         .finally(() => setPendingId(null));
     },

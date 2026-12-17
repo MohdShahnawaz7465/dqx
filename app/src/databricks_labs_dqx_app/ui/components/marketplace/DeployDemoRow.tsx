@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import type { AxiosError } from "axios";
 import { Rocket, Loader2 } from "lucide-react";
 import {
   Dialog,
@@ -15,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { extractApiError } from "@/lib/api-error";
 import { usePermissions } from "@/hooks/use-permissions";
 import {
   useDeployDemoContent,
@@ -55,8 +55,7 @@ export function DeployDemoRow() {
           queryClient.invalidateQueries({ queryKey: getDemoContentStatusQueryKey() });
         },
         onError: (err: unknown) => {
-          const axErr = err as AxiosError<{ detail?: string }>;
-          toast.error(axErr?.response?.data?.detail ?? t("config.demoFailed"));
+          toast.error(extractApiError(err, t("config.demoFailed")));
         },
       },
     );

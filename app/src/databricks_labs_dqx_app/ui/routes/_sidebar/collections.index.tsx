@@ -73,11 +73,7 @@ import {
 } from "@/components/data-products/collections-view";
 import { BulkActionBar } from "@/components/data-table/BulkActionBar";
 import { cn } from "@/lib/utils";
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
-}
+import { extractApiError } from "@/lib/api-error";
 
 const PAGE_SIZE = 50;
 
@@ -325,7 +321,7 @@ function DataProductsPage() {
           invalidateAfterChange(p.product_id);
         } catch (err: unknown) {
           fail++;
-          const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
+          const detail = extractApiError(err, "");
           if (detail) lastDetail = detail;
         }
       }

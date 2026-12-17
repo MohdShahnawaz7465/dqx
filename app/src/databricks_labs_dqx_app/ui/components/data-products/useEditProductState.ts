@@ -13,6 +13,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { DEFAULT_SCHEDULE_KIND, type ScheduleKind } from "@/components/common/ScheduleEditor";
+import { extractApiError } from "@/lib/api-error";
 import {
   useSaveDataProduct,
   useSetObjectGrant,
@@ -28,11 +29,6 @@ import {
 import { useSubmitDataProductWithRationale } from "@/lib/api-custom";
 import { createSaveGate, runWhilePersisting, saveThenRefetch } from "./saveGate";
 import type { OwnerGrantIntent } from "@/components/permissions/PermissionsTab";
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
-}
 
 function memberKey(m: DataProductMemberOut): string {
   return m.binding_id;
@@ -333,8 +329,7 @@ export function useEditProductState(product: DataProductOut) {
           queryKey: getListObjectGrantsQueryKey("data_product", product.product_id),
         });
       } catch (grantErr) {
-        const axErr = grantErr as { response?: { data?: { detail?: string } } };
-        toast.error(axErr?.response?.data?.detail ?? t("permissions.ownerGrantFailed"), {
+        toast.error(extractApiError(grantErr, t("permissions.ownerGrantFailed")), {
           duration: 6000,
         });
       }

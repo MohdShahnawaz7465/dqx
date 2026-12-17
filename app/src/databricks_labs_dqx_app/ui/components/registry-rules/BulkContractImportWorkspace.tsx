@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { extractApiError } from "@/lib/api-error";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -259,9 +260,10 @@ export function BulkContractImportWorkspace({ onDone }: { onDone: () => void }) 
           });
           generated = resp.data;
         } catch (err) {
-          const detail =
-            (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ??
-            t("rulesBulkImport.errors.generateFailedFor", { filename: file.filename });
+          const detail = extractApiError(
+            err,
+            t("rulesBulkImport.errors.generateFailedFor", { filename: file.filename }),
+          );
           toast.error(detail);
           continue;
         }

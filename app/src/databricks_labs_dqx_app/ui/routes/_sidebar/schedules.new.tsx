@@ -27,6 +27,7 @@ import {
 } from "@/lib/api";
 import { cronHint, simpleToCron } from "@/lib/cron";
 import { invalidateAfterMonitoredTableChange } from "@/lib/monitored-table-invalidation";
+import { extractApiError } from "@/lib/api-error";
 
 export const Route = createFileRoute("/_sidebar/schedules/new")({
   component: NewSchedulePage,
@@ -34,11 +35,6 @@ export const Route = createFileRoute("/_sidebar/schedules/new")({
 
 const DEFAULT_CRON = simpleToCron("daily", "06:00");
 const DEFAULT_TZ = "UTC";
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
-}
 
 function NewSchedulePage() {
   const perms = usePermissions();

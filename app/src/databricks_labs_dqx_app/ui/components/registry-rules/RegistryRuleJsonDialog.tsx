@@ -15,11 +15,7 @@ import { AlertCircle, Loader2 } from "lucide-react";
 import { useCreateRegistryRule, useListCheckFunctions, type RegistryRuleOut } from "@/lib/api";
 import { useLabelDefinitions } from "@/lib/api-custom";
 import { buildDqxCheckJson, parseDqxCheckJson, severityValueCriticality } from "@/lib/registry-rule-conversion";
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
-}
+import { extractApiError } from "@/lib/api-error";
 
 interface RegistryRuleJsonDialogProps {
   open: boolean;

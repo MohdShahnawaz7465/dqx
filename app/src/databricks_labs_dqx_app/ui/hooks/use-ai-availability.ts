@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { usePermissions } from "@/hooks/use-permissions";
 import { useGetAiSettings } from "@/lib/api";
+import { extractApiError } from "@/lib/api-error";
 
 /**
  * Shared "is AI usable right now" gate for every AI affordance in the app
@@ -44,9 +45,9 @@ export function useAiAvailability(): AiAvailability {
 
 /** Extracts a clean reason string from an AI-call error, distinguishing a 503 kill-switch response. */
 export function aiUnavailableReason(err: unknown): string | null {
-  const axErr = err as { response?: { status?: number; data?: { detail?: string } } };
+  const axErr = err as { response?: { status?: number } };
   if (axErr?.response?.status === 503) {
-    return axErr.response?.data?.detail ?? "AI is currently unavailable.";
+    return extractApiError(err, "AI is currently unavailable.");
   }
   return null;
 }

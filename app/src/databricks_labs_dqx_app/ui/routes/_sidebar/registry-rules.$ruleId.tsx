@@ -75,11 +75,7 @@ import { cn } from "@/lib/utils";
 import { lifecycleActionClass } from "@/lib/lifecycle-action-styles";
 import { RuleChangesDialog, type RuleChangesTarget } from "@/components/changes/RuleChangesDialog";
 import { resolvePageTab } from "@/lib/registry-rule-page-tab";
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
-}
+import { extractApiError } from "@/lib/api-error";
 
 export const Route = createFileRoute("/_sidebar/registry-rules/$ruleId")({
   validateSearch: (search: Record<string, unknown>): { tab?: string } => ({

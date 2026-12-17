@@ -34,6 +34,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
+import { extractApiError } from "@/lib/api-error";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -427,8 +428,7 @@ export function RuleTestPanel({
         onError: (err: unknown) => {
           const reason = aiUnavailableReason(err);
           if (reason) ai.reportUnavailable(reason);
-          const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
-          toast.error(detail ?? t("ruleTest.generateError"));
+          toast.error(extractApiError(err, t("ruleTest.generateError")));
         },
         onSettled: () => setGenerating(false),
       },
@@ -754,6 +754,5 @@ export function SampleSelector({
 }
 
 function runError(err: unknown, t: (k: string) => string): string {
-  const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
-  return detail ?? t("ruleTest.runError");
+  return extractApiError(err, t("ruleTest.runError"));
 }

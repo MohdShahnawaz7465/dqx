@@ -32,11 +32,7 @@ import {
 } from "@/lib/api";
 import { buildSlotMapping } from "@/lib/slot-mapping";
 import { invalidateResultsAfterRuleApplicationChange } from "@/lib/results-invalidation";
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
-}
+import { extractApiError } from "@/lib/api-error";
 
 /** Splits a 3-part "catalog.schema.table" FQN into its parts. */
 function splitFqn(fqn: string): [string, string, string] {

@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { isAxiosError } from "axios";
 import { toast } from "sonner";
+import { extractApiError } from "@/lib/api-error";
 import { useLabelDefinitions, useValidateChecks } from "@/lib/api-custom";
 import { useListCheckFunctions, type CreateRegistryRuleIn } from "@/lib/api";
 import { LabelsBadges } from "@/components/Labels";
@@ -93,8 +94,8 @@ export function ImportRulesWorkspace({ onDone }: { onDone: () => void }) {
  *  otherwise the transport error (network, timeout, proxy status). */
 function saveErrorDetail(err: unknown): string | null {
   if (isAxiosError(err)) {
-    const detail = (err.response?.data as { detail?: unknown } | undefined)?.detail;
-    if (typeof detail === "string" && detail) return detail;
+    const detail = extractApiError(err, "");
+    if (detail) return detail;
     if (err.response) return `HTTP ${err.response.status}`;
     return err.message || null;
   }

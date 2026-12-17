@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { extractApiError } from "@/lib/api-error";
 import {
   Dialog,
   DialogContent,
@@ -2225,11 +2226,6 @@ interface RegistryRuleFormDialogProps {
    * via the same path as Build-with-AI.
    */
   initialAiProposal?: AiGenerateRuleOut | null;
-}
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
 }
 
 /**

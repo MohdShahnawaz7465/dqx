@@ -6,6 +6,7 @@ import { QueryErrorResetBoundary } from "@tanstack/react-query";
 import { ErrorBoundary } from "react-error-boundary";
 import { usePermissions } from "@/hooks/use-permissions";
 import { sampleValueForKind } from "@/lib/sampling";
+import { extractApiError } from "@/lib/api-error";
 import { SampleSelector, type SampleKind } from "@/components/rules/test/RuleTestPanel";
 import { PageBreadcrumb } from "@/components/layout/PageBreadcrumb";
 import { FadeIn } from "@/components/anim/FadeIn";
@@ -276,8 +277,9 @@ function extractProfilerError(err: unknown): string {
     };
     message?: string;
   };
+  const extracted = extractApiError(err, "");
+  if (extracted) return extracted;
   const detail = axErr?.response?.data?.detail;
-  if (typeof detail === "string" && detail.trim()) return detail;
   if (Array.isArray(detail) && detail.length > 0) {
     // FastAPI validation errors come back as a list of objects with a
     // ``msg`` field. Surface the first one rather than ``[object Object]``.

@@ -15,6 +15,7 @@ import {
 import { useAiWriteSql, useAiImproveSql, useAiExplainSql, type RuleSlot } from "@/lib/api";
 import { type AiAvailability, aiUnavailableReason } from "@/hooks/use-ai-availability";
 import { AI_GRADIENT_URL } from "@/lib/ai-style";
+import { extractApiError } from "@/lib/api-error";
 import type { RuleGranularity } from "@/lib/lowcodeCompile";
 
 type Polarity = "pass" | "fail";
@@ -49,12 +50,11 @@ interface SqlAiAssistMenuProps {
  * connection drop) the caller's fallback is deliberately replaced with a
  * network-specific message, since "AI request failed" tells nobody anything.
  */
-function extractApiError(err: unknown, fallback: string, networkFallback: string): string {
-  const axErr = err as { response?: { status?: number; data?: { detail?: unknown } } };
+function extractSqlAiError(err: unknown, fallback: string, networkFallback: string): string {
+  const axErr = err as { response?: { status?: number } };
   if (!axErr?.response) return networkFallback;
   if (axErr.response.status === 429) return fallback;
-  const detail = axErr.response.data?.detail;
-  return typeof detail === "string" && detail.trim() ? detail : fallback;
+  return extractApiError(err, fallback);
 }
 
 /**
@@ -109,7 +109,7 @@ export function SqlAiAssistMenu({
     toast.error(
       axErr?.response?.status === 429
         ? t("rulesRegistry.aiRateLimited")
-        : extractApiError(err, t(fallbackKey), t("rulesRegistry.sqlAiUnreachable")),
+        : extractSqlAiError(err, t(fallbackKey), t("rulesRegistry.sqlAiUnreachable")),
       { duration: 6000 },
     );
   };

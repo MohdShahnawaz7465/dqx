@@ -37,13 +37,9 @@ import {
 } from "@/lib/api";
 import { invalidateAfterMonitoredTableChange } from "@/lib/monitored-table-invalidation";
 import { cronHint } from "@/lib/cron";
+import { extractApiError } from "@/lib/api-error";
 
 const DEFAULT_TZ = "UTC";
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
-}
 
 export function MonitoredTableSchedulingTab({
   table,

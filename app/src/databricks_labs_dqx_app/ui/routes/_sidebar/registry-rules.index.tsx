@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { QueryErrorResetBoundary, useQueryClient } from "@tanstack/react-query";
 import { ErrorBoundary } from "react-error-boundary";
 import { toast } from "sonner";
+import { extractApiError } from "@/lib/api-error";
 import { PageBreadcrumb } from "@/components/layout/PageBreadcrumb";
 import { FadeIn } from "@/components/anim/FadeIn";
 import { Button } from "@/components/ui/button";
@@ -571,7 +572,7 @@ function RegistryRulesPage() {
           ok++;
         } catch (err: unknown) {
           fail++;
-          const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
+          const detail = extractApiError(err, "");
           if (detail) lastDetail = detail;
         }
       }
@@ -661,8 +662,7 @@ function RegistryRulesPage() {
           onSuccessInvalidate();
         })
         .catch((err: unknown) => {
-          const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
-          toast.error(detail || errorMsg, { duration: 6000 });
+          toast.error(extractApiError(err, errorMsg), { duration: 6000 });
         })
         .finally(() => setPendingRuleId(null));
     },

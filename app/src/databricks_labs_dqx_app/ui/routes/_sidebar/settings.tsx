@@ -107,7 +107,6 @@ import {
 } from "@/components/ui/dialog";
 import { useResetDatabase, useResetStatus, getResetStatusQueryKey } from "@/lib/api";
 import { resetJustFinished, resetPollInterval } from "@/lib/resetCompletion";
-import type { AxiosError } from "axios";
 import { toast } from "sonner";
 import { useCurrentUserRoleSuspense } from "@/hooks/use-suspense-queries";
 import { usePermissions } from "@/hooks/use-permissions";
@@ -422,8 +421,7 @@ function LabelDefinitionsSettings() {
               );
             },
             onError: (err: unknown) => {
-              const axErr = err as AxiosError<{ detail?: string }>;
-              toast.error(axErr?.response?.data?.detail ?? t("config.failedSaveLabels"));
+              toast.error(extractApiError(err, t("config.failedSaveLabels")));
             },
           },
         );
@@ -1150,8 +1148,7 @@ function RetentionSettings() {
           toast.success(t("config.retentionSaved"));
         },
         onError: (err: unknown) => {
-          const axErr = err as AxiosError<{ detail?: string }>;
-          toast.error(axErr?.response?.data?.detail ?? t("config.failedSaveRetention"));
+          toast.error(extractApiError(err, t("config.failedSaveRetention")));
         },
       },
     );
@@ -1426,8 +1423,7 @@ function RunReviewStatusesSettings() {
               toast.success(t("config.reviewStatusesSaved"));
             },
             onError: (err: unknown) => {
-              const axErr = err as AxiosError<{ detail?: string }>;
-              toast.error(axErr?.response?.data?.detail ?? t("config.failedSaveReviewStatuses"));
+              toast.error(extractApiError(err, t("config.failedSaveReviewStatuses")));
             },
           },
         );
@@ -1799,8 +1795,7 @@ function AiSettingsCard() {
           toast.success(t("config.aiSettingsSaved"));
         },
         onError: (err: unknown) => {
-          const axErr = err as AxiosError<{ detail?: string }>;
-          toast.error(axErr?.response?.data?.detail ?? t("config.aiSettingsSaveFailed"));
+          toast.error(extractApiError(err, t("config.aiSettingsSaveFailed")));
         },
       },
     );
@@ -1904,8 +1899,7 @@ function RulesRegistrySettingsCard() {
           toast.success(t("config.rulesRegistrySettingsSaved"));
         },
         onError: (err: unknown) => {
-          const axErr = err as AxiosError<{ detail?: string }>;
-          toast.error(axErr?.response?.data?.detail ?? t("config.rulesRegistrySettingsFailedSave"));
+          toast.error(extractApiError(err, t("config.rulesRegistrySettingsFailedSave")));
         },
       },
     );
@@ -2002,8 +1996,7 @@ function PassThresholdSettingsCard() {
           toast.success(t("config.rulesRegistrySettingsSaved"));
         },
         onError: (err: unknown) => {
-          const axErr = err as AxiosError<{ detail?: string }>;
-          toast.error(axErr?.response?.data?.detail ?? t("config.rulesRegistrySettingsFailedSave"));
+          toast.error(extractApiError(err, t("config.rulesRegistrySettingsFailedSave")));
         },
       },
     );
@@ -2114,8 +2107,7 @@ function ApprovalsModeCard() {
           toast.success(t("config.approvalsModeSaved"));
         },
         onError: (err: unknown) => {
-          const axErr = err as AxiosError<{ detail?: string }>;
-          toast.error(axErr?.response?.data?.detail ?? t("config.approvalsModeFailedSave"));
+          toast.error(extractApiError(err, t("config.approvalsModeFailedSave")));
         },
       },
     );
@@ -2191,8 +2183,7 @@ function RequireDraftRunSettingsCard() {
           toast.success(t("config.requireDraftRunSaved"));
         },
         onError: (err: unknown) => {
-          const axErr = err as AxiosError<{ detail?: string }>;
-          toast.error(axErr?.response?.data?.detail ?? t("config.requireDraftRunFailedSave"));
+          toast.error(extractApiError(err, t("config.requireDraftRunFailedSave")));
         },
       },
     );
@@ -2284,8 +2275,7 @@ function DraftRunSampleLimitSettings() {
             toast.success(t("config.draftSampleSaved"));
           },
           onError: (err: unknown) => {
-            const axErr = err as AxiosError<{ detail?: string }>;
-            toast.error(axErr?.response?.data?.detail ?? t("config.failedSaveDraftSample"));
+            toast.error(extractApiError(err, t("config.failedSaveDraftSample")));
           },
         },
       );
@@ -2380,8 +2370,7 @@ function ProfilerSampleSettings() {
             toast.success(t("config.profilerSampleSaved"));
           },
           onError: (err: unknown) => {
-            const axErr = err as AxiosError<{ detail?: string }>;
-            toast.error(axErr?.response?.data?.detail ?? t("config.failedSaveProfilerSample"));
+            toast.error(extractApiError(err, t("config.failedSaveProfilerSample")));
           },
         },
       );
@@ -2459,8 +2448,7 @@ function ShareTablesWithWorkspaceUsersCard() {
           toast.success(t("config.shareTablesWithUsersSaved"));
         },
         onError: (err: unknown) => {
-          const axErr = err as AxiosError<{ detail?: string }>;
-          toast.error(axErr?.response?.data?.detail ?? t("config.shareTablesWithUsersFailedSave"));
+          toast.error(extractApiError(err, t("config.shareTablesWithUsersFailedSave")));
         },
       },
     );
@@ -2825,8 +2813,7 @@ function DangerZoneCard() {
           queryClient.invalidateQueries({ queryKey: getResetStatusQueryKey() });
         },
         onError: (err: unknown) => {
-          const axErr = err as AxiosError<{ detail?: string }>;
-          toast.error(axErr?.response?.data?.detail ?? t("config.resetDbFailed"));
+          toast.error(extractApiError(err, t("config.resetDbFailed")));
         },
       },
     );

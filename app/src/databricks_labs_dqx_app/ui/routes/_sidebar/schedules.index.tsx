@@ -67,17 +67,13 @@ import {
 } from "@/lib/api";
 import { invalidateAfterMonitoredTableChange } from "@/lib/monitored-table-invalidation";
 import { cn } from "@/lib/utils";
+import { extractApiError } from "@/lib/api-error";
 
 export const Route = createFileRoute("/_sidebar/schedules/")({
   component: SchedulesPage,
 });
 
 const PAGE_SIZE = 50;
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
-}
 
 function SchedulesPage() {
   const permissions = usePermissions();

@@ -15,6 +15,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { extractApiError } from "@/lib/api-error";
 import {
   useDeleteDataProduct,
   useRunDataProduct,
@@ -264,11 +265,6 @@ function ReviewPendingChangesButton({
       </AlertDialog>
     </>
   );
-}
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
 }
 
 /** `vN` when the space's current state matches its last-approved snapshot;

@@ -31,7 +31,7 @@ import {
   RotateCcw,
   ShieldCheck,
 } from "lucide-react";
-import type { AxiosError } from "axios";
+import { extractApiError } from "@/lib/api-error";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -99,8 +99,7 @@ export function RunReviewStatusPanel({ runId, trailingAction }: RunReviewStatusP
           toast.success(t("runReviewPanel.markedAs", { value }));
         },
         onError: (err: unknown) => {
-          const axErr = err as AxiosError<{ detail?: string }>;
-          toast.error(axErr?.response?.data?.detail ?? t("runReviewPanel.failedUpdate"));
+          toast.error(extractApiError(err, t("runReviewPanel.failedUpdate")));
         },
       },
     );

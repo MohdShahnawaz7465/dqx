@@ -12,6 +12,7 @@ import { useCreateDataProduct } from "@/lib/api";
 import { usePermissions } from "@/hooks/use-permissions";
 import { ProductTabsShell, type ProductTabKey } from "@/components/data-products/ProductTabsShell";
 import { PermissionsTab } from "@/components/permissions/PermissionsTab";
+import { extractApiError } from "@/lib/api-error";
 
 export const Route = createFileRoute("/_sidebar/collections/new")({
   component: NewDataProductPage,
@@ -30,11 +31,6 @@ export const Route = createFileRoute("/_sidebar/collections/new")({
 // N/A there; only table spaces and registry rules have a tabbed create
 // page that needs it.
 const NEW_PRODUCT_DISABLED_TABS = new Set<ProductTabKey>(["tables", "runs", "history"]);
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
-}
 
 function NewDataProductPage() {
   const { t } = useTranslation();

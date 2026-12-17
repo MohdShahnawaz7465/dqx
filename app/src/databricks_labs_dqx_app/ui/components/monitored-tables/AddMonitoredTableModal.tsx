@@ -14,17 +14,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useTableScopePicker, TableScopePickerFields } from "@/components/monitored-tables/TableScopePicker";
+import { extractApiError } from "@/lib/api-error";
 import {
   getListMonitoredTablesQueryKey,
   useBulkRegisterMonitoredTables,
   useRegisterMonitoredTable,
   type BulkRegisterMonitoredTablesOut,
 } from "@/lib/api";
-
-function extractApiError(err: unknown, fallback: string): string {
-  const axErr = err as { response?: { data?: { detail?: string } } };
-  return axErr?.response?.data?.detail ?? fallback;
-}
 
 function buildSummaryToast(
   t: (key: string, opts?: Record<string, unknown>) => string,
